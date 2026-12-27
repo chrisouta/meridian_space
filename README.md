@@ -1,10 +1,10 @@
 # The Meridian: Space and Flight
 
-A museum of aircraft, engines, instruments, spacecraft and planets to walk through in the browser: 839 real things in 20 rooms around a hangar and a dome, with labels in English, Japanese and Chinese.
+A museum of aircraft, engines, instruments, spacecraft and planets to walk through in the browser: 836 real things in 20 rooms around a hangar and a dome, with labels in English, Japanese and Chinese.
 
 **Visit: https://chrisouta.github.io/meridian_space/**
 
-The Wright Flyer and the Bell X-1 hang in the hall at their full size, beside the space station, the Hubble telescope and a Saturn V eleven metres high. To the west are the first wings, two world wars, the golden age, airliners, instruments and engines; to the east rockets, Mercury, Gemini, Apollo, the shuttle, probes, telescopes and satellites. In the dome the planets hang under the real stars, all at one fifty-millionth of their size. It is a sister of [The Meridian](https://chrisouta.github.io/meridian_museum/), the general museum.
+The Wright Flyer and the Bell X-1 hang in the hall at their full size, beside the space station, the Hubble telescope and a Saturn V eleven metres high. To the west are the first wings, two world wars, the golden age, airliners, instruments and engines; to the east rockets, Mercury, Gemini, Apollo, the shuttle, probes, telescopes and satellites. In the dome the planets hang under the real stars, all at one fifty-millionth of their size. It is one of the sister houses of [The Meridian](https://chrisouta.github.io/meridian_museum/), and every work has its place in only one of them.
 
 ## Walking
 
@@ -20,7 +20,7 @@ The Wright Flyer and the Bell X-1 hang in the hall at their full size, beside th
 | Part | Licence |
 |---|---|
 | Pictures of the National Air and Space Museum, Smithsonian Institution | CC0 |
-| 3D models of the Wright Flyer, Bell X-1, Discovery, Columbia and others, Smithsonian Institution | CC0 |
+| 3D models of the Wright Flyer, Bell X-1, Columbia and others, Smithsonian Institution | CC0 |
 | 3D models, maps and photographs by NASA (NASA 3D Resources, NASA Image Library, Scientific Visualization Studio, Earth Observatory) | public domain in the United States |
 | Star positions: Yale Bright Star Catalogue, 5th edition | free to use |
 | Fonts | SIL Open Font License |

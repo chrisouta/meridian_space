@@ -55,7 +55,11 @@ export class UI {
       if (!side) { g.append(s('text', { x: cx, y: cy + 1.6, 'font-size': 4.6 }, String(no + 1))); return g; }
       const wOf = t => [...t].reduce((q, ch) => q + (ch.charCodeAt(0) > 0x2e80 ? 1 : .53), 0), fit = L => Math.min(2.9, (w - 1.2) / Math.max(...L.map(wOf)), (h - 4) / L.length / 1.2); const splits = [[name]]; { const cjk = /[\u3000-\u9fff]/.test(name), p = bits(name), and = (q, x) => cjk || q.endsWith('-') ? q + x : q + ' ' + x; for (let n = 2; n <= Math.min(3, p.length); n++) { const L = [], avg = name.length / n; let q = ''; for (const x of p) { if (q && L.length < n - 1 && and(q, x).length > avg + (cjk ? 1.6 : 3)) { L.push(q); q = x; } else q = q ? and(q, x) : x; } L.push(q); splits.push(L); } } const lines = splits.reduce((best, L) => fit(L) > fit(best) * 1.2 ? L : best), fs = fit(lines), mid = cy - (lines.length - 1) * fs * .6 - (count ? .2 : -.9); lines.forEach((t, i) => g.append(s('text', { x: cx, y: mid + i * fs * 1.15, 'font-size': fs.toFixed(2) }, t))); if (count) g.append(s('text', { class: 'sub', x: cx, y: mid + (lines.length - 1) * fs * 1.15 + 2.4, 'font-size': 1.7 }, count)); return g; });
     const x = !turned ? me.x : -Math.min(me.z, 43), y = !turned ? Math.min(me.z, 43) : me.x, line = turned ? plan.line[1] : plan.line[0]; const svg = s('svg', { viewBox: turned ? plan.view[1] : plan.view[0], class: 'plan', role: 'group', 'aria-label': this.t('pick') }, ...rooms, s('path', { class: 'mer', d: line, fill: 'none' }), s('path', { class: 'me', d: 'M0 -2.6L1.7 1.9L0 .9L-1.7 1.9Z', transform: `translate(${x} ${y}) rotate(${-me.yaw * 180 / Math.PI + (turned ? 90 : 0)})` }));
-    d.classList.toggle('side', side); d.replaceChildren(this.head(d, this.t('map')), el('div', { class: 'body' }, svg, side ? null : el('ol', { class: 'rooms' }, this.order.map((z, i) => el('li', {}, el('button', { type: 'button', on: { click: () => go(z) } }, el('i', {}, String(i + 1)), el('span', {}, this.c.zones[z][l]))))))); this.show(d); }
+    d.classList.toggle('side', side); d.replaceChildren(this.head(d, this.t('map')), el('div', { class: 'body' }, svg, side ? null : el('ol', { class: 'rooms' }, this.order.map((z, i) => el('li', {}, el('button', { type: 'button', on: { click: () => go(z) } }, el('i', {}, String(i + 1)), el('span', {}, this.c.zones[z][l]))))), this.sisters())); this.show(d); }
+  // the other museums of the Meridian: one collection in many houses
+  sisters() { const M = this.c.museums; return M && el('nav', { class: 'sisters' }, el('h3', {}, this.t('sisters')), el('ul', {}, M.map(m => el('li', {}, m.here ? el('b', { 'aria-current': 'page' }, m.name[this.lang]) : el('a', { href: m.url, on: { click: ev => { if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); $('map').close(); this.act.visit(m.url); } } }, m.name[this.lang])))));  }
+  // The catalogue of all museums together, fetched when somebody searches: { m: [folder…], w: [[museum, id, English, 日本語, 中文, maker]…] }
+  others() { return this.all ||= fetch(new URL(this.c.museums.find(m => m.id === 'museum').url + 'data/all.json', location.href)).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).catch(() => { this.all = null; }); }
   count(n) { return n ? `${n} ${this.t(n === 1 ? 'work' : 'works')}` : ''; }
   openList() {
     const d = $('list'), l = this.lang, body = el('div', { class: 'body' }); const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g, ''); const text = this.text ||= new Map(this.items.map(e => [e.id, norm([e.t, e.a, e.l, e.d, e.m].flat().filter(Boolean).join(' '))]));
@@ -89,8 +93,18 @@ export class UI {
           if (items.length) out.push(group(this.c.zones[z][l], items));
         }
       }
-      body.append(...(out.length ? out : [el('p', {}, this.t('none'))]));
+      const none = out.length ? null : el('p', {}, this.t('none')), more = el('section', { class: 'others' });
+      body.append(...(none ? [none] : out), more);
       body.scrollTop = 0;
+      // the same words in the other museums
+      const turn = this.asked = (this.asked || 0) + 1;
+      if (q.join('').length > (/[\u3000-\u9fff]/.test(q[0] || '') ? 0 : 2)) setTimeout(() => { if (turn === this.asked) this.others().then(all => {
+        if (!all || turn !== this.asked) return;
+        const M = this.c.museums, me = M.findIndex(m => m.here), hit = all.w.filter(w => M[w[0]] && w[0] !== me && (w.s ||= norm(w.slice(2).join(' '))) && q.every(x => w.s.includes(x)));
+        if (!hit.length) return;
+        if (none) none.hidden = true;
+        more.append(el('h3', {}, this.t('others'), el('small', {}, this.count(hit.length))), el('ul', {}, hit.slice(0, 120).map(w => el('li', {}, el('a', { href: M[w[0]].url + '?enter#item-' + w[1] }, el('b', {}, w[2 + l] || w[2]), el('small', {}, [M[w[0]].name[l], w[5 + l] || w[5]].filter(Boolean).join(' · ')))))));
+      }); }, 250);
     };
     const inp = el('input', { type: 'search', placeholder: this.t('search'), 'aria-label': this.t('search'), on: { input: () => { this.filter.q = inp.value; fill(); } } }); inp.value = this.filter.q; const sel = el('select', { 'aria-label': this.t('all'), on: { change: () => { this.filter.z = sel.value; fill(); } } }, el('option', { value: '' }, this.t('all')), this.order.filter(z => this.byRoom.get(z).length).map(z => el('option', { value: z }, this.c.zones[z][l]))); sel.value = this.filter.z; const by = el('select', { 'aria-label': this.t('sort'), on: { change: () => { this.filter.by = by.value; fill(); } } }, el('option', { value: '' }, this.t('byroom')), el('option', { value: '1' }, this.t('bydate'))); by.value = this.filter.by || ''; fill(); d.replaceChildren(this.head(d, this.t('list')), el('div', { class: 'find' }, inp, sel, by), body); this.show(d); }
   openMore() {
