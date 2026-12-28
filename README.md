@@ -4,6 +4,8 @@ A museum of aircraft, engines, instruments, spacecraft and planets to walk throu
 
 **Visit: https://chrisouta.github.io/meridian_space/**
 
+It is one of fourteen museums in the gardens round a lake. The gate at the end of its garden leads out into [the valley](https://chrisouta.github.io/meridian_museum/), and from there to all the others.
+
 The Wright Flyer and the Bell X-1 hang in the hall at their full size, beside the space station, the Hubble telescope and a Saturn V eleven metres high. To the west are the first wings, two world wars, the golden age, airliners, instruments and engines; to the east rockets, Mercury, Gemini, Apollo, the shuttle, probes, telescopes and satellites. In the dome the planets hang under the real stars, all at one fifty-millionth of their size. It is one of the sister houses of [The Meridian](https://chrisouta.github.io/meridian_museum/), and every work has its place in only one of them.
 
 ## Walking
@@ -13,7 +15,7 @@ The Wright Flyer and the Bell X-1 hang in the hall at their full size, beside th
 | Move | W A S D or the arrow keys; on a touchscreen, the stick at the lower left |
 | Look | drag, or press F for mouse look |
 | Step up to a work | click it |
-| Plan, tours, catalogue | the buttons at the top right |
+| Map, tours, catalogue, evening | the buttons at the top right |
 
 ## Sources and their licences
 
